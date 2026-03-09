@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sweet Message</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- initial clickable heart -->
+  <div class="overlay" id="heartOverlay" aria-hidden="false">
+    <div class="heart-btn" id="heartBtn" title="Click to open" role="button" aria-label="Open message">
+      <svg class="heart-svg" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M256 448s-192-112-192-256a112 112 0 0 1 192-80 112 112 0 0 1 192 80c0 144-192 256-192 256z"/>
+      </svg>
+    </div>
+  </div>
+
+  <main id="main" role="main" aria-hidden="true">
+    <div class="stage" id="stage">
+      <!-- hearts will float behind the card -->
+      <div id="heartLayer" aria-hidden="true"></div>
+
+      <!-- Message section above the photo card -->
+      <div class="message" id="message"></div>
+
+      <div class="card" id="card" aria-live="polite" aria-atomic="true"></div>
+    </div>
+
+    <!-- finale (hidden until photos finish) -->
+    <div class="finale" id="finale" aria-hidden="true">
+      <div class="finale-media">
+        <img id="tulips" alt="Tulips GIF" src="tulips.gif" />
+        <img id="cat" alt="Cat GIF" src="cat.gif" />
+      </div>
+      <div id="finalText" class="final-text" aria-hidden="true">
+        <!-- wrap the salutation so it can be absolutely positioned;
+             switch class to salutation-right to move to the right corner -->
+        <div class="salutation salutation-left">To: my dearest amara,</div>
+        <br><br>
+
+        <p>So if you're reading this that means it's our special day! amara thank you for 
+            being the most amazing person in my life thank you for making me so happy 
+            and for always being there for me, thank you for making my day wonderful,
+            let's make more memories together and i hope our relationship
+             grows stronger every day, i dont wanna lose you ever, i love you so much bby amaraaa.</p>
+<br><br><br><br>
+        <p>FROM: pinaka cute nimo nga uyab.</p>
+      </div>
+    </div>
+
+    <div class="credits" id="credits" aria-hidden="true">
+      <!-- moved into hidden credits until finale -->
+    </div>
+  </main>
+
+  <!-- Place these files next to index.html:
+       photo1.jpg, photo2.jpg, photo3.jpg, photo4.jpg, tulips.gif, cat.gif, OldLove.mp3 -->
+  <audio id="music" src="OldLove.mp3" preload="auto"></audio>
+  <script src="script.js"></script>
+</body>
+</html>

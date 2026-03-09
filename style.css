@@ -1,0 +1,128 @@
+:root{--bg:#0b1220;--accent:#ff6b9a}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;background:linear-gradient(180deg,var(--bg) 0%, #131726 100%);color:#fff;display:flex;align-items:center;justify-content:center}
+.overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:20}
+.heart-btn{width:160px;height:160px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;filter:drop-shadow(0 8px 20px rgba(0,0,0,.6));transition:transform .12s ease;background:linear-gradient(180deg,#2b0d18,#3a121f)}
+.heart-btn:active{transform:scale(.96)}
+.heart-svg{width:110px;height:110px;fill:var(--accent);transform-origin:center;transition:transform .3s ease}
+main{max-width:920px;width:100%;padding:24px;box-sizing:border-box;display:none;flex-direction:column;align-items:center;gap:18px}
+
+/* stage */
+.stage{
+  width:360px;height:520px;background:#000;border-radius:16px;overflow:hidden;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;box-shadow:0 20px 50px rgba(0,0,0,.6);padding:12px;
+  perspective:1200px; /* improves 3D flip smoothness */
+}
+
+/* heartLayer (floating hearts) */
+#heartLayer{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.heart {
+  position:absolute;
+  top:-60px;
+  width:28px;
+  height:28px;
+  transform-origin:center;
+  opacity:0.95;
+  pointer-events:none;
+  will-change:transform, opacity;
+  animation-name:fallRotate;
+  animation-timing-function:linear;
+  animation-iteration-count:1;
+}
+@keyframes fallRotate {
+  0% { transform: translateY(-10%) rotate(0deg) scale(0.9); opacity:1; }
+  70% { opacity:0.9; }
+  100% { transform: translateY(120vh) rotate(360deg) scale(1.05); opacity:0; }
+}
+
+/* message section above the photo */
+.message{
+  width:100%;
+  text-align:center;
+  padding:8px 12px;
+  font-size:20px;
+  font-weight:600;
+  color:#fff;
+  text-shadow:0 2px 6px rgba(0,0,0,.6);
+  min-height:56px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:3;
+}
+
+/* photo card */
+.card{
+  width:92%;
+  height:72%;
+  border-radius:12px;
+  background-size:cover;
+  background-position:center;
+  position:relative;
+  transform-style:preserve-3d;
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding-top:12px;
+  box-shadow:0 8px 30px rgba(0,0,0,.5);
+  transition:transform 600ms cubic-bezier(.2,.8,.2,1), opacity 260ms ease;
+  z-index:4; /* above heart layer */
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* smoother flip hint when in intermediate state */
+.card.flipping {
+  transform: rotateY(90deg);
+}
+
+/* finale (hidden until show) */
+.finale{display:none;flex-direction:column;gap:12px;align-items:center;margin-top:8px;z-index:5}
+.finale-media{display:flex;gap:12px;align-items:center}
+.finale img{width:220px;height:160px;object-fit:cover;border-radius:12px;filter:drop-shadow(0 10px 30px rgba(0,0,0,.5))}
+.final-text{
+  position:relative;            /* needed so .salutation can be absolute inside */
+  color:#fff;
+  text-align:left;
+  max-width:360px;
+  padding:18px;
+  border-radius:8px;
+  font-family: Georgia, "Times New Roman", serif;
+  background: rgba(0,0,0,0.10);
+}
+
+/* salutation styles (old-letter look) */
+.salutation{
+  position:absolute;
+  top:10px;
+  font-family: "Times New Roman", Georgia, serif;
+  font-size:18px;
+  color:#f7e9c9;               /* parchment-like color */
+  letter-spacing:0.4px;
+  text-shadow:0 1px 0 rgba(0,0,0,0.45);
+  padding:4px 6px;
+  pointer-events:none;
+}
+
+/* choose left or right placement */
+.salutation-left { left:12px; text-align:left; }
+.salutation-right { right:12px; text-align:right; }
+
+/* optional: slightly indent body text so it reads like a letter */
+.final-text p{
+  margin:12px 0;
+  line-height:1.45;
+  font-size:15px;
+  color:#fff;
+  text-indent: 12px;
+}
+
+/* credits hidden until finale */
+.credits{display:none; font-size:12px;opacity:.9;margin-top:8px}
+
+/* responsive */
+@media (max-width:520px){
+  .stage{width:92%;height:64vh}
+  .finale{flex-direction:column}
+  .finale img{width:84vw;height:36vw}
+  .message{font-size:16px;min-height:48px}
+}
